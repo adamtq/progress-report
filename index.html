@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="11+ Study">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="theme-color" content="#7c5ce0">
+<title>Study</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#login,#loading{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffe3f1,#e6e4ff 55%,#dff4ff);padding:16px;box-sizing:border-box}
+#login[hidden],#loading[hidden],#app[hidden]{display:none}
+.lcard{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(80,60,140,.15);padding:28px 26px;width:100%;max-width:360px;box-sizing:border-box;text-align:center}
+.lcard h1{margin:0 0 18px;font-size:26px;color:#5b3fa8}
+.lcard label{display:block;text-align:left;font-size:14px;color:#555;margin:10px 0}
+.lcard input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;font-size:17px;border:2px solid #ddd6f3;border-radius:12px}
+.lcard input:focus{outline:none;border-color:#8b6fe0}
+.lbtn{margin-top:14px;width:100%;padding:13px;font-size:18px;font-weight:600;color:#fff;background:#7c5ce0;border:0;border-radius:12px;cursor:pointer}
+.lbtn:disabled{opacity:.6}
+.lmsg{min-height:1.2em;color:#b3261e;font-size:14px;margin:12px 0 0}
+.spinner{width:42px;height:42px;margin:6px auto 12px;border:4px solid #e6e0fb;border-top-color:#7c5ce0;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#robar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff4d6;border-bottom:1px solid #f0d88a;padding:8px 16px;font-size:14px}
+.signout{margin-left:8px;font-size:13px;padding:4px 10px}
+body.ro a[href="#/parent"],body.ro #nav a[data-r="parent"]{display:none}
+</style>
+</head>
+<body>
+<div id="login" hidden><form id="loginform" class="lcard" autocomplete="on"><h1>Sign in</h1>
+<label>Username<input id="user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+<label>Password<input id="pass" name="password" type="password" autocomplete="current-password"></label>
+<button id="signin" class="lbtn" type="submit">Sign in</button><p id="loginmsg" class="lmsg"></p></form></div>
+<div id="loading" hidden><div class="lcard"><div class="spinner"></div><p id="loadingtext">Loading...</p></div></div>
+<div id="app" hidden>
+<header class="top">
+  <div class="brand">11+ Study</div>
+  <nav id="nav">
+    <a href="#/today" data-r="today">Today</a>
+    <a href="#/practise" data-r="practise">Practise</a>
+    <a href="#/library" data-r="library">Books</a>
+    <a href="#/plan" data-r="plan">Plan</a>
+    <a href="#/progress" data-r="progress">Progress</a>
+    <a href="#/teacher" data-r="teacher">Teacher</a>
+  </nav>
+  <div id="sync" class="sync" title="Saving"></div>
+</header>
+<main id="main"></main>
+<div id="modal" class="modal hidden"><div class="modal-box"><button class="close" onclick="closeModal()">Close</button><div id="modal-body"></div></div></div>
+</div>
+<script src="vendor/supabase-2.120.1.js"></script>
+<script src="config.js"></script>
+<script src="online.js"></script>
+</body>
+</html>
